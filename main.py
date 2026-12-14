@@ -1,7 +1,6 @@
 import os,sys
 sys.dont_write_bytecode=True
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-T=b"0"*36+b"1"*220
+sys.path.insert(0,__file__.rsplit("/",1)[0])
 def cell(g,w,s,e,base=0,blocked=-1):
  if blocked>=0:g[blocked]=35
  g[s]=35;f=[s];d=base
@@ -13,15 +12,6 @@ def cell(g,w,s,e,base=0,blocked=-1):
   if g[e]==35:return d
   f=n
  return -1
-def mono(raw,C,w,sr,sc,gr,gc):
- dr=1 if gr>=sr else -1;dc=gc>=sc;t=raw.translate(T);reach=0;r=sr
- while True:
-  rb=int(t[r*w:r*w+C][::-1],2) if dc else int(t[r*w:r*w+C],2)
-  seed=(1<<(sc if dc else C-1-sc)) if r==sr else reach&rb
-  if not seed:return False
-  reach=seed|(rb&~(rb+seed))
-  if r==gr:return bool(reach&(1<<(gc if dc else C-1-gc)))
-  r+=dr
 def ld(n):
  try:return __import__(n)
  except ImportError:return None
@@ -33,29 +23,20 @@ def solve(raw,R,C):
   if ((c==0 or raw[p-1]==35) and (c==C-1 or raw[p+1]==35)
       and (r==0 or raw[p-w]==35) and (r==R-1 or raw[p+w]==35)):return -1
  if cells>=4096:
-  if walls*10<=cells:
-   if mono(raw,C,w,sr,sc,gr,gc):return abs(sr-gr)+abs(sc-gc)
-  elif walls*4<=cells:
-   for r in range(min(sr,gr)+1,max(sr,gr)):
-    row=raw[r*w:r*w+C]
-    if row.count(35)==C-1:
-     gc2=row.find(46)
-     if mono(raw,C,w,sr,sc,r,gc2) and mono(raw,C,w,gr,gc,r,gc2):
-      return abs(sr-r)+abs(sc-gc2)+abs(gr-r)+abs(gc-gc2)
   if walls*200>=cells*97:
-   h=ld("heavy")
-   if h:
-    ans=h.solve(raw,R,C,w,s,e,gr,gc,cell)
+   m=ld("walk")
+   if m:
+    ans=m.solve(raw,R,C,w,s,e,gr,gc,cell)
     if ans is not None:return ans
-  if C%2==0:
+  if C%2==0 or walls*4<=cells:
    m=ld("parity")
    if m:
-    ans=m.parity(raw,R,C,w,s,e)
+    ans=m.solve(raw,R,C,w,s,e,walls)
     if ans is not None:return ans
     if walls*5>=cells*2 and walls*200<cells*97:
-     h=ld("heavy")
-     if h:
-      ans=h.solve(raw,R,C,w,s,e,gr,gc,cell)
+     m=ld("walk")
+     if m:
+      ans=m.solve(raw,R,C,w,s,e,gr,gc,cell)
       if ans is not None:return ans
  g=bytearray(b"#"*w+raw+b"#"*w);return cell(g,w,s+w,e+w)
 E=os.environ.get;indir=E("MAKEFUN_INPUT_DIR","/input");outdir=E("MAKEFUN_OUTPUT_DIR","/output")
