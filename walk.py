@@ -39,10 +39,12 @@ def solve(raw,R,C,w,s,e,gr,gc,cell):
  ans,p,prev,walked=walk(g,w,R,C,s+w,e+w,((gr,gc),))
  if ans is not None:return ans
  if walked>=2000:return cell(g,w,p,e+w,walked,prev)
- m=ld("lattice")
- if m:
-  ans=m.lattice(raw,R,C,w,s,e)
-  if ans is not None:return ans
+ sr,sc=divmod(s,w)
+ if sr&sc&gr&gc&1:
+  m=ld("lattice")
+  if m:
+   ans=m.lattice(raw,R,C,w,s,e)
+   if ans is not None:return ans
  m=ld("junction")
  if m:return m.junction(raw,R,C,w,s,e,walk)
  return None
