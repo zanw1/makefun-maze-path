@@ -1,35 +1,20 @@
-T=b"0"*36+b"1"*220
-def junction(raw,R,C,w,s,e,walk):
- total=R*w;m=int(raw.translate(T),2)
- L=m<<1;Rt=m>>1;Up=m<<w;Dn=m>>w
- br=m&((L&Rt&(Up|Dn))|(Up&Dn&(L|Rt)))
- nodes=br|(m&(L^Rt^Up^Dn)&~br)|(1<<(total-1-s))|(1<<(total-1-e))
- if nodes.bit_count()>160:return None
- pos=[];base=0;cm=(1<<1024)-1
- while nodes:
-  chunk=nodes&cm
-  while chunk:
-   lsb=chunk&-chunk;pos.append(total-base-lsb.bit_length()+w);chunk^=lsb
-  nodes>>=1024;base+=1024
- idx={p:i for i,p in enumerate(pos)};nset=set(pos)
- g=bytearray(b"#"*w+raw+b"#"*w);caps=(divmod(s,w),divmod(e,w))
- adj=[[] for _ in pos];done=set()
- for p in pos:
-  for step in (-1,1,-w,w):
-   if g[p+step]<=35 or (p,step) in done:continue
-   ln,q,prev,_=walk(g,w,R,C,p+step,e+w,caps,p,nset)
-   if ln is None or ln<0:return None
-   ln+=1;last=q-prev
-   done.add((p,step));done.add((q,-last))
-   adj[idx[p]].append((idx[q],ln))
-   if q!=p:adj[idx[q]].append((idx[p],ln))
- src=idx[s+w];dst=idx[e+w];n=len(pos);dist=[10**18]*n;dist[src]=0;used=bytearray(n)
- for _ in range(n):
-  u=-1;best=10**18
-  for i in range(n):
-   if not used[i] and dist[i]<best:best=dist[i];u=i
-  if u<0 or u==dst:break
-  used[u]=1
-  for v,wt in adj[u]:
-   if best+wt<dist[v]:dist[v]=best+wt
- return dist[dst] if dist[dst]<10**17 else -1
+def solve(g,w,R,C,S,E,walk,p0,prev0,d0):
+ dist={p0:d0};prev={p0:prev0};done=set();edges=set();total=0
+ while True:
+  p=-1;best=10**18
+  for q,d in dist.items():
+   if q not in done and d<best:best=d;p=q
+  if p<0:return -1
+  if p==E:return best
+  done.add(p)
+  if len(done)>200:return None
+  for step in(-1,1,-w,w):
+   q=p+step
+   if g[q]<=35 or q==prev[p]or(p,step)in edges:continue
+   ans,node,pv,walked=walk(g,w,R,C,q,E,p)
+   edges.add((p,step));total+=walked+1
+   if total>90000:return None
+   if pv>=0 and node!=pv:edges.add((node,pv-node))
+   if ans is not None and ans<0:continue
+   nd=best+1+walked
+   if nd<dist.get(node,10**18):dist[node]=nd;prev[node]=pv

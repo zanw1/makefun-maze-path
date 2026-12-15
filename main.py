@@ -13,19 +13,21 @@ def cell(g,w,s,e,base=0,blocked=-1):
   f=n
  return -1
 def go(n,*a):
- try:m=__import__(n)
+ try:return __import__(n).solve(*a)
  except ImportError:return None
- return m.solve(*a)
 def solve(raw,R,C):
- w=C+1;s=raw.find(83);e=raw.find(69);sr,sc=divmod(s,w);gr,gc=divmod(e,w)
- walls=raw.count(35);cells=R*C
- if walls==0:return abs(sr-gr)+abs(sc-gc)
+ w=C+1;s=raw.find(83);e=raw.find(69);sr,sc=divmod(s,w);gr,gc=divmod(e,w);cells=R*C
+ if raw.find(35)<0:return abs(sr-gr)+abs(sc-gc)
  if 0<gr<R-1 and 0<gc<C-1 and raw[e-1]==raw[e+1]==raw[e-w]==raw[e+w]==35:return -1
  if cells>=4096:
+  walls=raw[::7].count(35)*7
   if walls*200>=cells*97:
+   if sr&sc&gr&gc&1:
+    ans=go("lattice",raw,R,C,w,s,e)
+    if ans is not None:return ans
    ans=go("walk",raw,R,C,w,s,e,gr,gc,cell)
    if ans is not None:return ans
-  if walls*4<=cells and (walls*10<=cells or abs(sr-gr)>1):
+  if walls*4<=cells and(walls*10<=cells or abs(sr-gr)>1):
    ans=go("cert",raw,R,C,w,s,e,walls)
    if ans is not None:return ans
   if C%2==0:
@@ -34,10 +36,10 @@ def solve(raw,R,C):
    if walls*5>=cells*2 and walls*200<cells*97:
     ans=go("walk",raw,R,C,w,s,e,gr,gc,cell)
     if ans is not None:return ans
- g=bytearray(b"#"*w+raw+b"#"*w);return cell(g,w,s+w,e+w)
+ return cell(bytearray(b"#"*w+raw+b"#"*w),w,s+w,e+w)
 E=os.environ.get;indir=E("MAKEFUN_INPUT_DIR","/input");outdir=E("MAKEFUN_OUTPUT_DIR","/output")
-name=[n for n in os.listdir(indir) if n.endswith(".in")][0]
-data=open(indir+"/"+name,"rb").read();nl=data.index(10);head=data[:nl].split()
-answer=solve(data[nl+1:],int(head[0]),int(head[1]))
-fh=open(outdir+"/"+name[:-3]+".out","wb");fh.write(str(answer).encode()+b"\n");fh.close()
+name=os.listdir(indir)[0]
+data=open(indir+"/"+name,"rb").read();nl=data.index(10)
+ans=solve(data[nl+1:],*map(int,data[:nl].split()))
+os.write(os.open(outdir+"/"+name[:-3]+".out",os.O_WRONLY|os.O_CREAT|os.O_TRUNC),str(ans).encode()+b"\n")
 os._exit(0)

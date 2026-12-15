@@ -1,4 +1,4 @@
-def lattice(raw,R,C,w,s,e):
+def solve(raw,R,C,w,s,e):
  sr,sc=divmod(s,w);gr,gc=divmod(e,w)
  if sr%2==0 or sc%2==0 or gr%2==0 or gc%2==0:return None
  for r in range(0,R,2):
