@@ -11,7 +11,7 @@ def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
   p=-1;best=99999
   for q,d in dist.items():
    if q not in done and d<best:best=d;p=q
-  if p<0:return -1
+  if p<0:return-1
   if p==E:return best
   done.add(p)
   if len(done)>200:return None

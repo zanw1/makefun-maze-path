@@ -1,27 +1,19 @@
 T=b"0"*36+b"1"*220
-def mono(rows,C,sr,sc,gr,gc):
- dr=1 if gr>=sr else -1;dc=gc>=sc;reach=0;r=sr
- while 1:
-  rb=rows[r];seed=1<<(sc if dc else C-1-sc)if r==sr else reach&rb
-  if not seed:return 0
-  reach=seed|(rb&~(rb+seed))
-  if r==gr:return reach&(1<<(gc if dc else C-1-gc))
-  r+=dr
 def solve(raw,R,C,w,s,e,q):
  sr,sc=divmod(s,w);gr,gc=divmod(e,w);M=abs(sr-gr)+abs(sc-gc)
  a,b=min(sc,gc),max(sc,gc);c,d=min(sr,gr),max(sr,gr)
  for cr,cc in((sr,gc),(gr,sc)):
   if raw.find(35,cr*w+a,cr*w+b+1)<0 and raw[c*w+cc:d*w+cc+1:w].find(35)<0:return M
- cache={};t=[]
- def rows(dc,lo,hi):
-  k=dc,lo,hi
-  if k not in cache:
-   if not t:t.append(raw.translate(T))
-   u=t[0];cache[k]=[int(u[r*w+lo:r*w+hi+1][::-1]if dc else u[r*w+lo:r*w+hi+1],2)for r in range(R)]
-  return cache[k]
+ t=raw.translate(T)
  def go(r1,c1,r2,c2):
-  lo,hi=min(c1,c2),max(c1,c2)
-  return mono(rows(c2>=c1,lo,hi),hi-lo+1,r1,c1-lo,r2,c2-lo)
+  if c2>c1:r1,c1,r2,c2=r2,c2,r1,c1
+  dr=1 if r2>=r1 else-1;reach=0;r=r1
+  while 1:
+   rb=int(t[r*w+c2:r*w+c1+1],2);seed=1 if r==r1 else reach&rb
+   if not seed:return 0
+   reach=seed|(rb&~(rb+seed))
+   if r==r2:return reach&(1<<(c1-c2))
+   r+=dr
  if q<=.1:
   if go(sr,sc,gr,gc):return M
  else:

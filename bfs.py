@@ -8,4 +8,4 @@ def solve(g,w,s,e,base=0,blocked=-1):
     if g[q]>35:g[q]=35;n.append(q)
   if g[e]==35:return d
   f=n
- return -1
+ return-1

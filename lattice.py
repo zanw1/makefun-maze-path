@@ -17,14 +17,15 @@ def solve(raw,R,C,w,s,e,a=0):
  tb=[tuple(o for o,b in zip((-1,1,-cw,cw),(1,2,4,8))if m&b)for m in range(16)]
  while f:
   d+=2;n=[];ap=n.append
-  if len(f)==1:
-   run+=1
-   if a and run>400:return None
-  else:run=-99999
+  if a and run>=0:
+   if len(f)>1:run=-99999
+   else:
+    run+=1
+    if run>400:return None
   for p in f:
    for o in tb[dirs[p]]:
     q=p+o
     if rm[q]:rm[q]=0;ap(q)
   if not rm[gi]:return d
   f=n
- return -1
+ return-1

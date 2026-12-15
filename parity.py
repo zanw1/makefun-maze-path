@@ -6,9 +6,7 @@ def solve(raw,R,C,w,s,e,*a):
   if hi-lo<R:a=core(raw[lo*w:hi*w],hi-lo,C,w,s-lo*w,e-lo*w,M)
  elif abs(sc-gc)<=40:
   lo=max(0,min(sc,gc)-40);hi=min(C,max(sc,gc)+42)
-  if(hi-lo)%2:
-   if lo>0:lo-=1
-   else:hi+=1
+  if(hi-lo)&1:lo,hi=(lo-1,hi)if lo else(lo,hi+1)
   if hi-lo<C:
    nw=hi-lo+1;sub=b"\n".join(raw[r*w+lo:r*w+hi]for r in range(R))+b"\n"
    a=core(sub,R,hi-lo,nw,sr*nw+sc-lo,gr*nw+gc-lo,M)
@@ -22,12 +20,10 @@ def core(raw,R,C,w,s,e,M):
  f0,f1=free[cur],free[cur^1];d=0;hist=f;mp=M&1
  while f:
   g=f|(f<<x);f=(g|(g>>y))&f1;d+=1
-  if d>=M and mp and f&target:return d
-  g=f|(f<<y);f=(g|(g>>x))&f0;d+=1
-  if d>=M and not mp and f&target:return d
-  if d==64 and f.bit_count()<4:return None
+  if d>=M and(d&1)==mp and f&target:return d
+  x,y=y,x;f0,f1=f1,f0
   if d&31==0:
-   if f==hist:return -1
+   if f==hist:return-1
    if d>=4000:return None
    hist=f
- return -1
+ return-1
