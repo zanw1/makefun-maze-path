@@ -1,7 +1,14 @@
-def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0):
+def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
+ sr,sc=divmod(s,w);gr,gc=divmod(e,w)
+ if sr&1==gr&1 and sc&1==gc&1:
+  for r in range(1-(sr&1),R,2):
+   if raw[r*w+1-(sc&1):r*w+C:2].count(46):break
+  else:
+   a=__import__("lattice").solve(raw,R,C,w,s,e)
+   if a:return a
  dist={p0:d0};prev={p0:prev0};done=set();edges=set();total=0
  while 1:
-  p=-1;best=1e18
+  p=-1;best=99999
   for q,d in dist.items():
    if q not in done and d<best:best=d;p=q
   if p<0:return -1
@@ -17,4 +24,4 @@ def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0):
    if pv>=0 and node!=pv:edges.add((node,pv-node))
    if ans is not None and ans<0:continue
    nd=best+1+walked
-   if nd<dist.get(node,1e18):dist[node]=nd;prev[node]=pv
+   if nd<dist.get(node,99999):dist[node]=nd;prev[node]=pv

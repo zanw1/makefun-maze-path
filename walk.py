@@ -1,25 +1,15 @@
-U=b"0"*46+b"1"+b"0"*22+b"1"+b"0"*13+b"1"+b"0"*172
+U=b"0"*36+b"1"*220
 def adv(gt,gs,w,R,C,p,step):
  r,c=divmod(p,w);r-=1
- if step==1:
-  lim=C-1-c;a=lim;lo=p+1;hi=lo+lim
-  j=gt.find(48,lo,hi)
-  if 0<=j:a=j-lo
-  j=gs.find(49,lo+w,hi+w)
-  if 0<=j and j-lo-w+1<a:a=j-lo-w+1
-  j=gs.find(49,lo-w,hi-w)
-  if 0<=j and j-lo+w+1<a:a=j-lo+w+1
-  return a
- lim=c if step==-1 else R-1-r if step==w else r
- perp=w if step==-1 else 1;a=lim
- lo=p+step;hi=p+step*(lim+1)
- j=gt[lo:hi if hi>=0 else None:step].find(48)
+ lim=c if step==-1 else C-1-c if step==1 else R-1-r if step==w else r
+ perp=w if step*step==1 else 1;a=lim
+ lo=p+step;z=p+step*(lim+1)
+ if z<0:z=-99999
+ j=gt[lo:z:step].find(48)
  if 0<=j<a:a=j
- lo+=perp;hi+=perp
- j=gs[lo:hi if hi>=0 else None:step].find(49)
+ j=gs[lo+perp:z+perp:step].find(49)
  if 0<=j and j+1<a:a=j+1
- lo-=2*perp;hi-=2*perp
- j=gs[lo:hi if hi>=0 else None:step].find(49)
+ j=gs[lo-perp:z-perp:step].find(49)
  if 0<=j and j+1<a:a=j+1
  return a
 def walk(g,gt,gs,w,R,C,s,e,prev=-1):
@@ -34,15 +24,9 @@ def walk(g,gt,gs,w,R,C,s,e,prev=-1):
   it+=1;step=nxt-p;a=adv(gt,gs,w,R,C,p,step)
   if a>=1:prev=p+step*(a-1);p+=step*a;d+=a
   else:prev,p=p,nxt;d+=1
-def solve(raw,R,C,w,s,e,gr,gc,*a):
- g=bytearray(b"#"*w+raw+b"#"*w);gs=g.translate(U);gt=bytearray(gs);gt[s+w]=48;gt[e+w]=48;sr,sc=divmod(s,w)
+def solve(raw,R,C,w,s,e,*a):
+ g=bytearray(b"#"*w+raw+b"#"*w);gs=g.translate(U);gt=gs[:];gt[s+w]=gt[e+w]=48
  ans,p,prev,walked=walk(g,gt,gs,w,R,C,s+w,e+w)
- if ans is not None:return ans
+ if ans:return ans
  if walked>=2000:return __import__("bfs").solve(g,w,p,e+w,walked,prev)
- if sr&1==gr&1 and sc&1==gc&1:
-  for r in range(1-(sr&1),R,2):
-   if raw[r*w+1-(sc&1):r*w+C:2].count(46):break
-  else:
-   ans=__import__("lattice").solve(raw,R,C,w,s,e)
-   if ans is not None:return ans
- return __import__("junction").solve(g,gt,gs,w,R,C,s+w,e+w,walk,p,prev,walked)
+ return __import__("junction").solve(g,gt,gs,w,R,C,s+w,e+w,walk,p,prev,walked,raw,s,e)

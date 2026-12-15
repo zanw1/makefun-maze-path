@@ -1,11 +1,9 @@
 T=b"0"*36+b"1"*220
 def solve(raw,R,C,w,s,e,*a):
- sr,sc=divmod(s,w);gr,gc=divmod(e,w);M=abs(sr-gr)+abs(sc-gc)
+ sr,sc=divmod(s,w);gr,gc=divmod(e,w);M=abs(sr-gr)+abs(sc-gc);a=None
  if abs(sr-gr)<=40:
   lo=max(0,min(sr,gr)-40);hi=min(R,max(sr,gr)+41)
-  if hi-lo<R:
-   ans=core(raw[lo*w:hi*w],hi-lo,C,w,s-lo*w,e-lo*w,M)
-   if ans is not None and 0<=ans<=M+82:return ans
+  if hi-lo<R:a=core(raw[lo*w:hi*w],hi-lo,C,w,s-lo*w,e-lo*w,M)
  elif abs(sc-gc)<=40:
   lo=max(0,min(sc,gc)-40);hi=min(C,max(sc,gc)+42)
   if(hi-lo)%2:
@@ -13,20 +11,20 @@ def solve(raw,R,C,w,s,e,*a):
    else:hi+=1
   if hi-lo<C:
    nw=hi-lo+1;sub=b"\n".join(raw[r*w+lo:r*w+hi]for r in range(R))+b"\n"
-   ans=core(sub,R,hi-lo,nw,sr*nw+sc-lo,gr*nw+gc-lo,M)
-   if ans is not None and 0<=ans<=M+82:return ans
+   a=core(sub,R,hi-lo,nw,sr*nw+sc-lo,gr*nw+gc-lo,M)
+ if a and 0<a<=M+82:return a
  return core(raw,R,C,w,s,e,M)
 def core(raw,R,C,w,s,e,M):
  a=(w-1)//2;b=a+1;total=R*w;t=raw.translate(T);p=total&1
  free=[int(t[1-p::2],2),int(t[p::2],2)];js,je=total-1-s,total-1-e
  if js>je:js,je=je,js
- f=1<<(js//2);target=1<<(je//2);cur=js&1;x,y=(a,b)if cur==0 else(b,a)
- f0,f1=free[cur],free[cur^1];mp=M&1;d=0;hist=f
+ f=1<<(js//2);target=1<<(je//2);cur=js&1;x,y=a+cur,b-cur
+ f0,f1=free[cur],free[cur^1];d=0;hist=f;mp=M&1
  while f:
   g=f|(f<<x);f=(g|(g>>y))&f1;d+=1
-  if d>=M and(d&1)==mp and f&target:return d
+  if d>=M and mp and f&target:return d
   g=f|(f<<y);f=(g|(g>>x))&f0;d+=1
-  if d>=M and(d&1)==mp and f&target:return d
+  if d>=M and not mp and f&target:return d
   if d==64 and f.bit_count()<4:return None
   if d&31==0:
    if f==hist:return -1
