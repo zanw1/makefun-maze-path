@@ -1,7 +1,7 @@
-def solve(g,w,R,C,S,E,walk,p0,prev0,d0):
+def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0):
  dist={p0:d0};prev={p0:prev0};done=set();edges=set();total=0
- while True:
-  p=-1;best=10**18
+ while 1:
+  p=-1;best=1e18
   for q,d in dist.items():
    if q not in done and d<best:best=d;p=q
   if p<0:return -1
@@ -11,10 +11,10 @@ def solve(g,w,R,C,S,E,walk,p0,prev0,d0):
   for step in(-1,1,-w,w):
    q=p+step
    if g[q]<=35 or q==prev[p]or(p,step)in edges:continue
-   ans,node,pv,walked=walk(g,w,R,C,q,E,p)
+   ans,node,pv,walked=walk(g,gt,gs,w,R,C,q,E,p)
    edges.add((p,step));total+=walked+1
    if total>90000:return None
    if pv>=0 and node!=pv:edges.add((node,pv-node))
    if ans is not None and ans<0:continue
    nd=best+1+walked
-   if nd<dist.get(node,10**18):dist[node]=nd;prev[node]=pv
+   if nd<dist.get(node,1e18):dist[node]=nd;prev[node]=pv

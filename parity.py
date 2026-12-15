@@ -17,24 +17,19 @@ def solve(raw,R,C,w,s,e,*a):
    if ans is not None and 0<=ans<=M+82:return ans
  return core(raw,R,C,w,s,e,M)
 def core(raw,R,C,w,s,e,M):
- a=(w-1)//2;b=a+1;total=R*w;t=raw.translate(T);rev=total%2==0 and s//2>total//4
- if rev:
-  free=[int(t[0::2],2),int(t[1::2],2)];f=1<<(total//2-1-s//2);target=1<<(total//2-1-e//2)
- else:
-  free=[int(t[-2::-2]if total%2==0 else t[-1::-2],2),int(t[-1::-2]if total%2==0 else t[-2::-2],2)]
-  f=1<<(s//2);target=1<<(e//2)
- cur=s&1;mp=M&1;d=0;hist=f
- if(cur==0)!=rev:x,y=a,b
- else:x,y=b,a
- f0,f1=free[cur],free[cur^1]
+ a=(w-1)//2;b=a+1;total=R*w;t=raw.translate(T);p=total&1
+ free=[int(t[1-p::2],2),int(t[p::2],2)];js,je=total-1-s,total-1-e
+ if js>je:js,je=je,js
+ f=1<<(js//2);target=1<<(je//2);cur=js&1;x,y=(a,b)if cur==0 else(b,a)
+ f0,f1=free[cur],free[cur^1];mp=M&1;d=0;hist=f
  while f:
   g=f|(f<<x);f=(g|(g>>y))&f1;d+=1
   if d>=M and(d&1)==mp and f&target:return d
   g=f|(f<<y);f=(g|(g>>x))&f0;d+=1
   if d>=M and(d&1)==mp and f&target:return d
   if d==64 and f.bit_count()<4:return None
-  if d>=4000:return None
   if d&31==0:
    if f==hist:return -1
+   if d>=4000:return None
    hist=f
  return -1
