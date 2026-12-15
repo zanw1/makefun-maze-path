@@ -7,8 +7,8 @@ def mono(rows,C,sr,sc,gr,gc):
   reach=seed|(rb&~(rb+seed))
   if r==gr:return bool(reach&(1<<(gc if dc else C-1-gc)))
   r+=dr
-def solve(raw,R,C,w,s,e,walls):
- sr,sc=divmod(s,w);gr,gc=divmod(e,w);cells=R*C;M=abs(sr-gr)+abs(sc-gc)
+def solve(raw,R,C,w,s,e,gr,gc,cell,walls):
+ sr,sc=divmod(s,w);cells=R*C;M=abs(sr-gr)+abs(sc-gc)
  lo_c,hi_c=min(sc,gc),max(sc,gc);lo_r,hi_r=min(sr,gr),max(sr,gr)
  for cr,cc in((sr,gc),(gr,sc)):
   if raw[cr*w+lo_c:cr*w+hi_c+1].find(35)<0 and raw[lo_r*w+cc:hi_r*w+cc+1:w].find(35)<0:return M

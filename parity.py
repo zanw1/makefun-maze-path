@@ -1,5 +1,5 @@
 T=b"0"*36+b"1"*220
-def solve(raw,R,C,w,s,e):
+def solve(raw,R,C,w,s,e,*a):
  sr,sc=divmod(s,w);gr,gc=divmod(e,w);M=abs(sr-gr)+abs(sc-gc)
  if abs(sr-gr)<=40:
   lo=max(0,min(sr,gr)-40);hi=min(R,max(sr,gr)+41)

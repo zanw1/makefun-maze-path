@@ -34,21 +34,16 @@ def walk(g,gt,gs,w,R,C,s,e,prev=-1):
   it+=1;step=nxt-p;a=adv(gt,gs,w,R,C,p,step)
   if a>=1:prev=p+step*(a-1);p+=step*a;d+=a
   else:prev,p=p,nxt;d+=1
-def ld(n):
- try:return __import__(n)
- except ImportError:return None
-def solve(raw,R,C,w,s,e,gr,gc,cell):
+def solve(raw,R,C,w,s,e,gr,gc,cell,*a):
  g=bytearray(b"#"*w+raw+b"#"*w);gs=g.translate(U);gt=bytearray(gs);gt[s+w]=48;gt[e+w]=48;sr,sc=divmod(s,w)
  ans,p,prev,walked=walk(g,gt,gs,w,R,C,s+w,e+w)
  if ans is not None:return ans
  if walked>=2000:return cell(g,w,p,e+w,walked,prev)
- if sr&sc&gr&gc&1:
-  m=ld("lattice")
-  if m:
-   ans=m.solve(raw,R,C,w,s,e)
+ if sr%2==gr%2 and sc%2==gc%2:
+  for r in range(1-sr%2,R,2):
+   if raw[r*w+1-sc%2:r*w+C:2].count(46):break
+  else:
+   ans=__import__("lattice").solve(raw,R,C,w,s,e)
    if ans is not None:return ans
- m=ld("junction")
- if m:
-  def wk(g,w,R,C,s,e,prev=-1):return walk(g,gt,gs,w,R,C,s,e,prev)
-  return m.solve(g,w,R,C,s+w,e+w,wk,p,prev,walked)
- return None
+ def wk(g,w,R,C,s,e,prev=-1):return walk(g,gt,gs,w,R,C,s,e,prev)
+ return __import__("junction").solve(g,w,R,C,s+w,e+w,wk,p,prev,walked)
