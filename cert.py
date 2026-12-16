@@ -25,4 +25,3 @@ def solve(raw,R,C,w,s,e,q):
     if g>=0 and go(sr,sc,r,g)and go(gr,gc,r,g):
      return abs(sr-r)+abs(sc-g)+abs(gr-r)+abs(gc-g)
    i=raw.find(needle,(r+1)*w,d*w)
- return None

@@ -14,13 +14,13 @@ def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
   if p<0:return-1
   if p==E:return best
   done.add(p)
-  if len(done)>200:return None
+  if len(done)>200:return
   for step in(-1,1,-w,w):
    q=p+step
    if g[q]<=35 or q==prev[p]or(p,step)in edges:continue
    ans,node,pv,walked=walk(g,gt,gs,w,R,C,q,E,p)
    edges.add((p,step));total+=walked+1
-   if total>90000:return None
+   if total>90000:return
    if pv>=0 and node!=pv:edges.add((node,pv-node))
    if ans is not None and ans<0:continue
    nd=best+1+walked
