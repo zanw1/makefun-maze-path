@@ -1,6 +1,6 @@
 def solve(raw,R,C,w,s,e,q=0):
- if R<2 or C<2:
-  return abs(s//w-e//w)+abs(s%w-e%w)if 35 not in raw[min(s,e):max(s,e)]else-1
+ if(R<2 or C<2)and 35 not in raw[min(s,e):max(s,e)]:
+  return abs(s//w-e//w)+abs(s%w-e%w)
  if .4<=q<.485:
   a=__import__("walk").solve(raw,R,C,w,s,e,q)
   if a:return a

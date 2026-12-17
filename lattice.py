@@ -8,7 +8,7 @@ def solve(raw,R,C,w,s,e,a=0):
  rw=(R+1-pr)//2;cw=(C+1-pc)//2
  rp=b"".join(raw[r*w+pc+1:r*w+pc+2*cw-1:2]+b"#"for r in range(pr,R,2)).translate(U)
  dp=(b"".join(raw[r*w+pc:r*w+pc+2*cw:2]for r in range(pr+1,R-1,2))+b"#"*cw).translate(U)
- ri=int.from_bytes(rp,"little");di=int.from_bytes(dp,"little")
+ F=int.from_bytes;ri=F(rp,"little");di=F(dp,"little")
  dirs=(ri*258+di*8+(di<<cw*8+2)).to_bytes(rw*cw,"little")
  if a and len(dirs[::7].translate(None,b"\0\1\2\3\4\5\6\10\11\12\14"))<rw*cw//280:return
  dd=list(dirs);si=(sr-pr)//2*cw+(sc-pc)//2;gi=(gr-pr)//2*cw+(gc-pc)//2

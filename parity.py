@@ -3,13 +3,16 @@ def solve(raw,R,C,w,s,e,q=0):
  if C&1:return
  sr,sc=divmod(s,w);gr,gc=divmod(e,w);M=abs(sr-gr)+abs(sc-gc)
  if q>=0:
-  if abs(sr-gr)<41 and not R&1:
-   raw=b"\n".join(raw[c:R*w:w]for c in range(C))+b"\n";R,C=C,R;w=C+1;sr,sc,gr,gc=sc,sr,gc,gr;s=sr*w+sc;e=gr*w+gc
-  if abs(sc-gc)<41:
-   lo=max(0,min(sc,gc)-40);hi=min(C,max(sc,gc)+42);lo-=(hi-lo)&1 and lo>0;hi+=(hi-lo)&1 and hi<C
+  if abs(sc-gc)<33:
+   lo=max(0,min(sc,gc)-32);hi=min(C,max(sc,gc)+34);lo-=(hi-lo)&1 and lo>0;hi+=(hi-lo)&1 and hi<C
    if hi-lo<C:
     n=hi-lo;a=solve(b"\n".join(raw[r*w+lo:r*w+hi]for r in range(R))+b"\n",R,n,n+1,sr*(n+1)+sc-lo,gr*(n+1)+gc-lo,-1)
-    if a and 0<a<M+83:return a
+    if a and 0<a<M+67:return a
+  elif abs(sr-gr)<33:
+   lo=max(0,min(sr,gr)-32);hi=min(R,max(sr,gr)+34)
+   if hi-lo<R:
+    a=solve(raw[lo*w:hi*w],hi-lo,C,w,(sr-lo)*w+sc,(gr-lo)*w+gc,-1)
+    if a and 0<a<M+67:return a
  t=raw.translate(T);n=len(raw);p=n&1
  f=[int(t[1-p::2],2),int(t[p::2],2)];a,b=n-1-s,n-1-e
  if a>b:a,b=b,a
