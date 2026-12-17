@@ -1,4 +1,7 @@
 def solve(raw,R,C,w,s,e,q=0):
+ if .4<=q<.485:
+  a=__import__("walk").solve(raw,R,C,w,s,e,q)
+  if a:return a
  return cont(bytearray(b"#"*w+raw+b"#"*w),w,s+w,e+w)
 def cont(g,w,s,e,base=0,blocked=-1):
  if blocked>=0:g[blocked]=35
