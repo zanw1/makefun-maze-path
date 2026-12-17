@@ -5,8 +5,7 @@ def walk(g,gt,w,s,e,prev=-1):
   nxt=-1;cnt=0
   for q in p-1,p+1,p-w,p+w:
    if q!=prev and g[q]>35:cnt+=1;nxt=q
-  if cnt==0:return-1,p,prev,d
-  if cnt>1 or it>=4000:return None,p,prev,d
+  if cnt!=1 or it>=4000:return(None if cnt else-1),p,prev,d
   it+=1;step=nxt-p;perp=abs(step)^1^w
   lo=p+step;z=p+step*281
   if z<0:z=-99999
@@ -19,7 +18,7 @@ def walk(g,gt,w,s,e,prev=-1):
   else:prev,p=p,nxt;d+=1
 def solve(raw,R,C,w,s,e,*a):
  S,E=s+w,e+w
- g=bytearray(b"#"*w+raw+b"#"*w);g[S]=g[E]=46;gt=g[:];gt[S]=gt[E]=35;gt[w+C::w]=b"#"*-~R
+ g=bytearray(b"#"*w);g+=raw;g+=b"#"*w;g[S]=g[E]=46;gt=g[:];gt[S]=gt[E]=35;gt[w+C::w]=b"#"*-~R
  ans,p,prev,walked=walk(g,gt,w,S,E)
  if ans:return ans
  if walked>=2000:return __import__("bfs").cont(g,w,p,E,walked,prev)

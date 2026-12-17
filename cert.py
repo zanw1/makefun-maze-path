@@ -6,13 +6,12 @@ def solve(raw,R,C,w,s,e,q):
  t=raw.translate(T);F=int.from_bytes
  def go(r1,c1,r2,c2):
   if c2>c1:r1,c1,r2,c2=r2,c2,r1,c1
-  dr=1 if r2>=r1 else-1;reach=0;r=r1
-  while 1:
+  dr=1 if r2>=r1 else-1;reach=0
+  for r in range(r1,r2+dr,dr):
    rb=F(t[r*w+c2:r*w+c1+1],"big");seed=255 if r==r1 else reach&rb
    if not seed:return 0
    reach=seed|(rb&~(rb+seed))
-   if r==r2:return reach>>8*(c1-c2)
-   r+=dr
+  return reach>>8*(c1-c2)
  if q<=.1:
   if go(sr,sc,gr,gc):return M
  else:
