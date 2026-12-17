@@ -1,4 +1,4 @@
-def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
+def solve(g,gt,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
  sr,sc=divmod(s,w);gr,gc=divmod(e,w)
  if sr&1==gr&1 and sc&1==gc&1:
   for r in range(1-(sr&1),R,2):
@@ -15,10 +15,10 @@ def solve(g,gt,gs,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
   if p==E:return best
   done.add(p)
   if len(done)>200:return
-  for step in(-1,1,-w,w):
+  for step in-1,1,-w,w:
    q=p+step
    if g[q]<=35 or q==prev[p]or(p,step)in edges:continue
-   ans,node,pv,walked=walk(g,gt,gs,w,R,C,q,E,p)
+   ans,node,pv,walked=walk(g,gt,w,q,E,p)
    edges.add((p,step));total+=walked+1
    if total>90000:return
    if pv>=0 and node!=pv:edges.add((node,pv-node))

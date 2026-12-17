@@ -1,4 +1,4 @@
-T=b"0"*36+b"1"*220
+T=b"\0"*36+b"\xff"*220
 def solve(raw,R,C,w,s,e,q):
  sr,sc=divmod(s,w);gr,gc=divmod(e,w);M=abs(sr-gr)+abs(sc-gc)
  a,b=min(sc,gc),max(sc,gc);c,d=min(sr,gr),max(sr,gr)
@@ -9,10 +9,10 @@ def solve(raw,R,C,w,s,e,q):
   if c2>c1:r1,c1,r2,c2=r2,c2,r1,c1
   dr=1 if r2>=r1 else-1;reach=0;r=r1
   while 1:
-   rb=int(t[r*w+c2:r*w+c1+1],2);seed=1 if r==r1 else reach&rb
+   rb=int.from_bytes(t[r*w+c2:r*w+c1+1],"big");seed=255 if r==r1 else reach&rb
    if not seed:return 0
    reach=seed|(rb&~(rb+seed))
-   if r==r2:return reach&(1<<(c1-c2))
+   if r==r2:return reach>>8*(c1-c2)
    r+=dr
  if q<=.1:
   if go(sr,sc,gr,gc):return M

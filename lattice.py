@@ -11,16 +11,16 @@ def solve(raw,R,C,w,s,e,a=0):
  ri=int.from_bytes(rp,"little");di=int.from_bytes(dp,"little")
  dirs=(ri*258+di*8+(di<<cw*8+2)).to_bytes(rw*cw,"little")
  if a and len(dirs[::7].translate(None,b"\0\1\2\3\4\5\6\10\11\12\14"))<rw*cw//280:return
- rm=list(b"".join(raw[r*w+pc:r*w+pc+2*cw:2]for r in range(pr,R,2)).translate(U))
- si=(sr-pr)//2*cw+(sc-pc)//2;gi=(gr-pr)//2*cw+(gc-pc)//2;rm[si]=0;f=[si];d=0
+ dd=list(dirs);si=(sr-pr)//2*cw+(sc-pc)//2;gi=(gr-pr)//2*cw+(gc-pc)//2
+ dd[si]=0;dd[gi]=16;f=[si];d=0
  tb=[tuple(o for o,b in zip((-1,1,-cw,cw),(1,2,4,8))if m&b)for m in range(16)]
  while f:
   d+=2;n=[];ap=n.append
   for p in f:
    for o in tb[dirs[p]]:
     q=p+o
-    if rm[q]:rm[q]=0;ap(q)
-  if not rm[gi]:return d
+    if dd[q]:dd[q]=0;ap(q)
+  if not dd[gi]:return d
   if a:
    if len(n)>1:a=0
    elif d>800:return
