@@ -2,7 +2,7 @@ def solve(g,gt,w,R,C,S,E,walk,p0,prev0,d0,raw,s,e):
  sr,sc=divmod(s,w);gr,gc=divmod(e,w)
  if sr&1==gr&1 and sc&1==gc&1:
   for r in range(1-(sr&1),R,2):
-   if raw[r*w+1-(sc&1):r*w+C:2].count(46):break
+   if 46 in raw[r*w+1-(sc&1):r*w+C:2]:break
   else:
    a=__import__("lattice").solve(raw,R,C,w,s,e)
    if a:return a

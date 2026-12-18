@@ -10,7 +10,7 @@ if 35 in raw[sr*w:sr*w+C]+raw[gc::w]:
   seq,q="bfs",0
   if R*C>4095:
    q=raw[::11].count(35)*11/R/C
-   seq="cert "*(q<=.1 or q<=.25 and dr>1)+"band "*(min(dc,dr)<33)+"parity bfs"if q<.485 else"lattice "*(q>=.5 or sr&sc&gr&gc&1)+"walk parity bfs"
+   seq="cert "*(q<=.1 or q<=.25 and dr>1)+"band "*(dc<33 or dr<33)+"parity bfs"if q<.485 else"lattice "*(q>=.5 or sr&sc&gr&gc&1)+"walk parity bfs"
   for m in seq.split():
    a=__import__(m).solve(raw,R,C,w,s,e,q)
    if a:break
