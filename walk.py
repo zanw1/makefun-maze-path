@@ -1,3 +1,4 @@
+D=__file__.rsplit("/",1)[0]+"/"
 def walk(g,gt,w,s,e,prev=-1):
  p=s;d=0;it=0
  while 1:
@@ -21,18 +22,4 @@ def solve(raw,R,C,w,s,e,*a):
  g=bytearray(b"#"*w);g+=raw;g+=b"#"*w;g[S]=g[E]=46;gt=g[:];gt[S]=gt[E]=35;gt[w+C::w]=b"#"*-~R
  ans,p,prev,walked=walk(g,gt,w,S,E)
  if ans:return ans
- if walked>=2000:return __import__("bfs").cont(g,w,p,E,walked,prev)
- if not walked:
-  gg=g[:];gg[S]=35;f=[S];d=0
-  while f and d<16:
-   d+=1;n=[]
-   for u in f:
-    for q in u-1,u+1,u-w,u+w:
-     if gg[q]>35:gg[q]=35;n.append(q);par=u
-   if E in n:return d
-   if len(n)==1:
-    a2=walk(g,gt,w,n[0],E,par)[0]
-    if a2 and a2>0:return d+a2
-    break
-   f=n
- return __import__("junction").solve(g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e)
+ d={"D":D,"__file__":D+"walkfb.py"};exec(open(D+"walkfb.py","rb").read(),d);return d["solve"](g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e)
