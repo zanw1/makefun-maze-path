@@ -6,8 +6,8 @@ def solve(raw,R,C,w,s,e,a=0):
   for i in range((1-pr)*w+1-pc,R*w,2*w):
    if 46 in raw[i:i+C:2]:return
  rw=(R+1-pr)//2;cw=(C+1-pc)//2
- rp=b"".join(raw[i:i+2*cw-2:2]+b"#"for i in range(pr*w+pc+1,R*w,2*w)).translate(U)
- dp=(b"".join(raw[i:i+2*cw:2]for i in range((pr+1)*w+pc,(R-1)*w,2*w))+b"#"*cw).translate(U)
+ rp=b"".join([raw[i:i+2*cw-2:2]+b"#"for i in range(pr*w+pc+1,R*w,2*w)]).translate(U)
+ dp=(b"".join([raw[i:i+2*cw:2]for i in range((pr+1)*w+pc,(R-1)*w,2*w)])+b"#"*cw).translate(U)
  F=int.from_bytes;ri=F(rp,"little");di=F(dp,"little")
  dirs=(ri*258+di*8+(di<<cw*8+2)).to_bytes(rw*cw,"little")
  dd=[1]*(rw*cw);si=sr//2*cw+sc//2;gi=gr//2*cw+gc//2

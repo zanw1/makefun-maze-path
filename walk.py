@@ -1,4 +1,3 @@
-D=__file__.rsplit("/",1)[0]+"/"
 def walk(g,gt,w,s,e,prev=-1):
  p=s;d=0;it=0
  while 1:
@@ -19,7 +18,7 @@ def walk(g,gt,w,s,e,prev=-1):
   else:prev,p=p,nxt;d+=1
 def solve(raw,R,C,w,s,e,*a):
  S,E=s+w,e+w
- g=bytearray(b"#"*w);g+=raw;g+=b"#"*w;g[S]=g[E]=46;gt=g[:];gt[S]=gt[E]=35;gt[w+C::w]=b"#"*-~R
+ g=bytearray(b"#"*w+raw+b"#"*w);g[S]=g[E]=46;gt=g[:];gt[S]=gt[E]=35;gt[w+C::w]=b"#"*-~R
  ans,p,prev,walked=walk(g,gt,w,S,E)
  if ans:return ans
- d={"D":D,"__file__":D+"walkfb.py"};exec(open(D+"walkfb.py","rb").read(),d);return d["solve"](g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e)
+ exec(open(D+"walkfb.py","rb").read(),globals());return solve(g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e)

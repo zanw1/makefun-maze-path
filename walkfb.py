@@ -1,7 +1,6 @@
-D=__file__.rsplit("/",1)[0]+"/"
 def solve(g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e):
  if walked>=2000:
-  d={"D":D,"__file__":D+"bfs.py"};exec(open(D+"bfs.py","rb").read(),d);return d["cont"](g,w,p,E,walked,prev)
+  exec(open(D+"bfs.py","rb").read(),globals());return cont(g,w,p,E,walked,prev)
  if not walked:
   gg=g[:];gg[S]=35;f=[S];d=0
   while f and d<16:
@@ -15,4 +14,4 @@ def solve(g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e):
     if a2 and a2>0:return d+a2
     break
    f=n
- d={"D":D,"__file__":D+"junction.py"};exec(open(D+"junction.py","rb").read(),d);return d["solve"](g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e)
+ exec(open(D+"junction.py","rb").read(),globals());return solve(g,gt,w,R,C,S,E,walk,p,prev,walked,raw,s,e)
